@@ -18,8 +18,8 @@ const CONFIG = {
 
     // Anti-ban delay configuration (milliseconds)
     // Random delay will be applied before each job details page fetch
-    MIN_DELAY_MS: 0, // 1 second
-    MAX_DELAY_MS: 0, // 3 seconds
+    MIN_DELAY_MS: 2000, // 2 second
+    MAX_DELAY_MS: 5000, // 5 seconds
 }
 
 const TECH_STACKS = {
