@@ -95,7 +95,7 @@ const CONFIG = {
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/bdjobs-scraper.git
+git clone https://github.com/sujoy-kr/bdjobs-scraper.git
 cd bdjobs-scraper
 ```
 

@@ -1,23 +1,34 @@
 {
   "name": "bdjobs-scraper",
   "version": "1.0.0",
+  "description": "A Node.js scraper for BDJobs IT/Telecommunication job listings, classifying by tech stack and salary distribution. Personal pet project.",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "author": "Sujoy Karmakar",
+  "license": "MIT",
   "dependencies": {
-    "axios": "^1.13.2",
-    "cheerio": "^1.1.2",
-    "minimist": "^1.2.8",
-    "proxy-chain": "^2.7.0",
     "puppeteer": "^24.33.0",
     "puppeteer-cluster": "^0.25.0",
     "puppeteer-extra": "^3.3.6",
-    "puppeteer-extra-plugin-anonymize-ua": "^2.4.6",
-    "puppeteer-extra-plugin-stealth": "^2.11.2",
-    "random-useragent": "^0.5.0"
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "scraper",
+    "bdjobs",
+    "puppeteer",
+    "nodejs",
+    "jobs",
+    "it",
+    "telecommunication"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sujoy-kr/bdjobs-scraper.git"
   }
 }
