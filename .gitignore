@@ -143,3 +143,7 @@ vite.config.ts.timestamp-*
 # result storing files
 bdjobs_data.json
 bdjobs_report.txt
+
+# Python scraper: raw downloads (large, contain recruiter contact details)
+bdjobs_output/cache.jsonl
+__pycache__/

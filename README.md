@@ -1,12 +1,95 @@
 # BDJobs IT Job Scraper
 
-This is a **Node.js scraping project** designed to extract IT/Telecommunication job listings from [BDJobs](https://www.bdjobs.com/) and analyze them based on technology stacks and salary distribution.
+Scrapers that collect job listings from [BDJobs](https://www.bdjobs.com/) and show which technology stacks employers in Bangladesh are asking for.
+
+There are two versions in this repo:
+
+| | Python (newer) | Node.js (original) |
+| --- | --- | --- |
+| File | `bdjobs_stacks.py` | `script.js` |
+| How it reads BDJobs | JSON endpoints used by the BDJobs website | Opens pages in a browser with Puppeteer |
+| Dependencies | None, only Python 3.9+ | Node.js 18+ and npm packages |
+| Sorts jobs by | Role, stack and experience | Stack and salary |
+| Output | CSV files and an HTML report | JSON file and a text report |
 
 > **Note:** This is purely a personal pet project. I built it because I wanted answers for myself, not to prove anything. I took help from LLMs while building this. If you find it useful or have ideas to improve it, contributions are welcome.
 
 ---
 
-## Features
+## Latest Results
+
+From the Python scraper on **22 December 2026**: 2,775 jobs read, of which 125 are developer or related tech jobs (including QA, data, DevOps and ERP).
+
+| Main stack | Jobs | 0-2 years | 3-4 years | 5+ years | Jobs mentioning it |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Not stated | 41 | 9 | 11 | 17 | 41 |
+| .NET / C# | 16 | 8 | 5 | 3 | 19 |
+| PHP / Laravel | 13 | 3 | 4 | 2 | 22 |
+| Python | 9 | 3 | 1 | 4 | 40 |
+| AI / ML | 9 | 1 | 5 | 2 | 18 |
+| DevOps / Cloud | 7 | 2 | 3 | 2 | 45 |
+| Full-stack JS (Node + React) | 6 | 2 | 4 | 0 | 6 |
+| Java / Spring | 5 | 1 | 4 | 0 | 10 |
+| React / Next.js | 4 | 0 | 4 | 0 | 32 |
+| WordPress / Shopify | 4 | 3 | 0 | 1 | 7 |
+| Oracle / PL-SQL / APEX | 4 | 0 | 2 | 2 | 5 |
+| Android (Kotlin/Java) | 3 | 0 | 2 | 1 | 8 |
+
+Each job has one main stack but can mention several. "Not stated" means the ad didn't name a clear language or framework. Jobs without a stated experience level are counted in "Jobs" only, and stacks with fewer than two jobs are left out here.
+
+The full output is in [`bdjobs_output/`](bdjobs_output):
+
+-   [`summary.csv`](bdjobs_output/summary.csv): job counts per stack and experience level
+-   [`jobs.csv`](bdjobs_output/jobs.csv): every job with its role, stacks, experience, salary, location and link
+-   [`report.html`](bdjobs_output/report.html): a searchable report with filters (download it and open it in a browser)
+
+---
+
+## Python Scraper
+
+### Usage
+
+There is nothing to install besides Python 3.9 or newer.
+
+```bash
+git clone https://github.com/sujoy-kr/bdjobs-scraper.git
+cd bdjobs-scraper
+python bdjobs_stacks.py --limit 30
+```
+
+| Command | What it does |
+| --- | --- |
+| `python bdjobs_stacks.py --limit 30` | Quick trial with 30 jobs |
+| `python bdjobs_stacks.py` | IT category plus keyword searches for tech jobs posted elsewhere |
+| `python bdjobs_stacks.py --all` | Opens every job on the site (slow) |
+| `python bdjobs_stacks.py --offline` | Re-sorts saved jobs without downloading |
+| `python bdjobs_stacks.py --selftest` | Checks the keyword rules |
+
+`--delay` sets the seconds between requests (default 1, minimum 0.5) and `--out` changes the output folder. A new run overwrites the CSV files and report in that folder.
+
+### How It Works
+
+1. Lists jobs from the BDJobs search endpoint, then opens each job's details.
+2. Saves each job to `bdjobs_output/cache.jsonl`, so a stopped run continues where it left off. This file is not in the repo because it is large and contains recruiters' contact details.
+3. Works out the role from the job title.
+4. Scores each stack by where it is found: title (10), skills list (4), requirements (2), description (1). The best match, after some adjustments for the role, becomes the main stack.
+5. Writes the CSV files and the HTML report.
+
+To change the rules, edit `STACKS` and `ROLES` at the top of the script, then run it with `--selftest` and `--offline`.
+
+### Limitations
+
+-   Sorting is based on keywords, so some jobs will be placed wrongly.
+-   The endpoints are unofficial and can change without notice.
+-   If BDJobs refuses a request, the script stops. Please don't try to get around that.
+
+---
+
+## Node.js Scraper (Original)
+
+The first version, which also breaks down salaries per stack.
+
+### Features
 
 -   Scrapes IT jobs from BDJobs and collects:
 
@@ -28,7 +111,7 @@ This is a **Node.js scraping project** designed to extract IT/Telecommunication 
 
 ---
 
-## How It Works (Step by Step)
+### How It Works (Step by Step)
 
 1. **Configuration:**
    All key parameters are stored in `CONFIG`:
@@ -42,8 +125,8 @@ const CONFIG = {
     CHECKPOINT_INTERVAL: 100, // Save progress after every N jobs
     OUTPUT_JSON: 'bdjobs_data.json', // JSON output file
     OUTPUT_TXT: 'bdjobs_report.txt', // Text report output
-    MIN_DELAY_MS: 1000, // Minimum random delay before visiting a job page
-    MAX_DELAY_MS: 4000, // Maximum random delay
+    MIN_DELAY_MS: 2000, // Minimum random delay before visiting a job page
+    MAX_DELAY_MS: 5000, // Maximum random delay
 }
 ```
 
@@ -90,7 +173,7 @@ const CONFIG = {
 
 ---
 
-## Installation
+### Installation
 
 1. Clone the repository:
 
@@ -107,9 +190,9 @@ npm install
 
 ---
 
-## Usage
+### Usage
 
-1. Open `index.js` (or your main script file) and configure `CONFIG` according to your needs:
+1. Open `script.js` and configure `CONFIG` according to your needs:
 
     - `BASE_URL`: the URL of BDJobs search results
     - `MAX_LISTING_PAGES`: how many listing pages to scan
